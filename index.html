@@ -261,6 +261,7 @@ body.dt .goi .btn[href]{display:none}
 .toast-dt{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#1f2a24;border:1px solid #2f5544;color:var(--giay);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;z-index:20}
 .toast-dt.hien{opacity:1}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea5718c0-bfc0-4d43-9e2a-fb1f309608aa"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="v" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol></svg>
@@ -398,6 +399,10 @@ const bao2=t=>{const e=document.getElementById('toastDt');e.textContent=t;e.clas
 const chep=async()=>{try{await navigator.clipboard.writeText(URL_TRANG);bao2('Đã chép link. Dán vào Zalo hoặc email để mở trên máy tính.')}catch(e){prompt('Chép link này:',URL_TRANG)}};
 document.getElementById('chepLink').onclick=chep;
 document.getElementById('guiLink').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Monetax',text:'Mở trên máy tính để tải Monetax:',url:URL_TRANG});return}catch(e){if(e.name==='AbortError')return}}chep()};
+// Umami: đếm các nút chính
+const dem=(sel,ten)=>document.querySelectorAll(sel).forEach(e=>e.addEventListener('click',()=>window.umami&&umami.track(ten)));
+dem('a[href*="releases/latest"]','tai-macos');dem('a[href$="releases"],a[href$="releases/"]','tai-windows');
+dem('#guiLink','gui-link');dem('#chepLink','chep-link');
 // Màn đầu: mockup khớp ngân hàng tự chạy
 (async()=>{const H=document.querySelector('.hero-hinh');if(!H||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const cur=document.getElementById('hcur'),nut=document.getElementById('hnut'),pill=document.getElementById('hpill'),u=H.querySelector('.ui'),ks=[...H.querySelectorAll('.khop')];
