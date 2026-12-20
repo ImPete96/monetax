@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monetax — Kế toán trên máy tính mà không tốn đồng nào</title>
+<meta name="description" content="App miễn phí cho macOS và Windows: hồ sơ thuế, hóa đơn điện tử, ngân hàng và sổ kế toán trong kho riêng trên máy của bạn.">
+<link rel="icon" href="img/mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--than:#141517;--mat:#1b1d20;--vien:#2a2c30;--bacha:#36E39A;--giay:#F2F2EE;--mo:#a3a5a8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--than);color:var(--giay);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(20,21,23,.9);border-bottom:1px solid var(--vien)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:500;font-size:20px}
+.logo img{width:26px}
+.menu{display:flex;gap:28px;color:var(--mo);font-size:15px}
+.menu a:hover{color:var(--giay)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--bacha);color:var(--than);font-weight:700;font-size:16px;padding:13px 22px;border-radius:10px}
+.btn:hover{background:#5cebb0}
+.btn.phu{background:transparent;color:var(--giay);border:1px solid #3a3d42}
+.btn.phu:hover{border-color:#5a5e64}
+.btn.nho{padding:8px 14px;font-size:14px}
+.btn.tat{background:var(--vien);color:var(--mo);cursor:default}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+.hero{padding:88px 0 0;text-align:center}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.05;font-weight:500;letter-spacing:-.03em;max-width:15ch;margin:0 auto;text-wrap:balance}
+.sub{color:var(--mo);font-size:clamp(17px,2vw,19px);max-width:56ch;margin:22px auto 32px;text-wrap:balance}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.yeucau{color:var(--mo);font-size:14px;margin-top:16px}
+
+.san{position:relative;margin:64px auto 0;max-width:980px}
+.manhinh{background:#0b0c0d;border:2px solid #3a3d42;border-radius:20px 20px 6px 6px;padding:2.2% 2.2% 3%;box-shadow:0 40px 100px rgba(0,0,0,.55)}
+.de{height:16px;margin:0 -7%;background:linear-gradient(#cfd1d4,#8d9095);border-radius:0 0 14px 14px;position:relative}
+.de:after{content:"";position:absolute;left:42%;right:42%;top:0;height:6px;background:#76797d;border-radius:0 0 8px 8px}
+.man{position:relative;border-radius:6px;overflow:hidden}
+.man img{width:100%;display:block}
+.man .lop{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.man .lop.bat{opacity:1}
+.contro{position:absolute;width:2.4%;left:60%;top:70%;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transition:left .9s cubic-bezier(.45,0,.2,1),top .9s cubic-bezier(.45,0,.2,1),transform .12s}
+.contro.bam{transform:scale(.82)}
+.gon{position:absolute;z-index:4;width:4%;aspect-ratio:1;border-radius:50%;background:rgba(54,227,154,.35);transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none}
+.gon.no{animation:gon .45s ease-out}
+@keyframes gon{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.toast{position:absolute;z-index:4;left:50%;top:7%;translate:-50% 0;display:flex;gap:8px;align-items:center;font-size:clamp(9px,1.25vw,14px);background:#1f2a24;border:1px solid #2f5544;color:var(--giay);padding:.8% 1.4%;border-radius:8px;opacity:0;transition:opacity .3s;white-space:nowrap}
+.toast.hien{opacity:1}
+.toast svg{width:1.1em;height:1.1em;color:var(--bacha)}
+.tep{position:absolute;z-index:4;left:104%;top:60%;display:flex;gap:6px;align-items:center;font-size:clamp(8px,1.1vw,13px);background:#2a2c30;border:1px solid #4a4d52;border-radius:6px;padding:.6% 1%;white-space:nowrap;opacity:0;transition:left .9s cubic-bezier(.45,0,.2,1),top .9s cubic-bezier(.45,0,.2,1),opacity .3s}
+.tep b{background:var(--bacha);color:var(--than);font-size:.8em;padding:1px 4px;border-radius:3px}
+.buoc{margin-top:22px;color:var(--mo);font-size:15px;min-height:24px}
+.buoc b{color:var(--giay);font-weight:500}
+
+section{padding:112px 0 0}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:500;line-height:1.15;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.dan{color:var(--mo);font-size:18px;max-width:60ch;margin-top:14px}
+.canh{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;margin-top:72px}
+.canh:nth-child(even) .chu{order:2}
+.canh h3{font-size:24px;font-weight:500;line-height:1.25;margin-bottom:12px}
+.canh p{color:var(--mo);font-size:17px}
+.canh ul{list-style:none;padding:0;margin-top:20px;color:var(--mo);font-size:15px}
+.canh li{display:flex;gap:10px;padding:5px 0}
+.canh li svg{color:var(--bacha);margin-top:3px}
+.khung{border:1px solid #33363b;border-radius:12px;overflow:hidden;background:#0b0c0d}
+.khung .thanh{height:28px;display:flex;gap:7px;align-items:center;padding-left:12px;border-bottom:1px solid #26282c}
+.khung .thanh i{width:10px;height:10px;border-radius:50%;background:#3a3d42}
+.khung img{width:100%;display:block}
+
+.nen{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.the{background:var(--mat);border:1px solid var(--vien);border-radius:14px;padding:28px;display:flex;flex-direction:column}
+.the h3{font-size:20px;font-weight:500;display:flex;gap:10px;align-items:baseline}
+.the h3 small{font-size:13px;color:var(--mo);font-weight:400}
+.the ul{margin:14px 0 24px;padding-left:18px;color:var(--mo);font-size:15px;flex:1}
+.the li{margin:4px 0}
+.the .btn{align-self:flex-start}
+
+.gia-dau{text-align:center}
+.gia-dau h2{margin:0 auto}
+.gia-dau .dan{margin:14px auto 0}
+.gia{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.goi{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;background:var(--mat);border:1px solid var(--vien);border-radius:16px;padding:28px 0}
+.goi>*{padding:0 28px}
+.goi.noi{border-color:#3f6b56}
+.goi h3{font-size:19px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nhan{font-size:12px;font-weight:500;color:var(--than);background:var(--bacha);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.goi .mota{color:var(--mo);font-size:15px;margin-top:6px}
+.goi .tien{font-size:30px;font-weight:500;margin-top:18px}
+.goi .dk{color:var(--mo);font-size:14px;padding-bottom:22px;border-bottom:1px solid var(--vien)}
+.goi ul{list-style:none;margin:20px 0 26px;font-size:15px;color:var(--mo)}
+.goi li{display:flex;gap:10px;padding:5px 0}
+.goi li svg{color:var(--bacha);margin-top:3px}
+.goi .btn{margin:0 28px;padding:13px 22px;justify-content:center;align-self:end}
+.them{margin-top:16px;background:var(--mat);border:1px dashed #3a3d42;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.them h3{font-size:19px;font-weight:500}
+.them p{color:var(--mo);font-size:15px;max-width:62ch;margin-top:4px}
+.them span{color:var(--mo);font-size:14px;border:1px solid #3a3d42;border-radius:8px;padding:6px 12px;white-space:nowrap}
+
+.cuoi{text-align:center;padding:96px 24px;border-top:1px solid var(--vien);margin-top:112px}
+.cuoi h2{margin:0 auto}
+.cuoi .dan{margin:14px auto 30px}
+footer{color:var(--mo);font-size:13px;padding:28px 0 48px;border-top:1px solid var(--vien);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:860px){.menu{display:none}.canh,.nen,.gia{grid-template-columns:1fr}.canh{gap:24px}.canh:nth-child(even) .chu{order:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== mockup giao diện đơn giản ===== */
+.ui{background:#0f1012;border:1px solid #2e3135;border-radius:14px;overflow:hidden;font-size:13px;box-shadow:0 30px 80px rgba(0,0,0,.45);text-align:left}
+.ui .tb{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-bottom:1px solid #24262a;color:var(--mo);font-size:12px}
+.ui .tb i{width:9px;height:9px;border-radius:50%;background:#34373b}
+.ui .tb b{color:var(--giay);font-weight:500;margin-left:8px}
+.ui .tb .r{margin-left:auto;display:flex;gap:6px}
+.pill{border:1px solid #33363b;border-radius:6px;padding:3px 8px;font-size:11.5px;color:var(--mo);white-space:nowrap}
+.pill.on{background:#18352a;border-color:#2f5544;color:var(--bacha)}
+.ui .bd{padding:14px}
+.tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tab th{font-weight:400;color:#7d8084;font-size:11.5px;text-align:left;padding:6px 8px;border-bottom:1px solid #24262a}
+.tab td{padding:9px 6px;border-bottom:1px solid #1d1f22;white-space:nowrap}
+.tab .so{text-align:right}
+.tab .ten{max-width:118px;overflow:hidden;text-overflow:ellipsis}
+.tt{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 7px;border-radius:5px;opacity:0;transform:scale(.8);transition:.3s}
+.tt.ok{background:#16301f;color:var(--bacha)}.tt.ca{background:#33290f;color:#f0c04a}.tt.loi{background:#3a1a1a;color:#ff8a80}
+.chay .tt{opacity:1;transform:none}
+.dong-moi{background:#14241c}
+/* bút toán */
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bt div{border:1px solid #26282c;border-radius:8px;padding:10px 12px}
+.bt small{color:#7d8084;font-size:11px;display:block}
+.bt b{font-weight:500;font-size:15px}
+.bt .tk{color:var(--bacha)}
+.nho{color:#7d8084;font-size:11.5px;margin-top:10px}
+/* ngân hàng */
+.khop{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;gap:0;margin-bottom:10px}
+.khop .c{border:1px solid #26282c;border-radius:8px;padding:9px 11px}
+.khop .c small{color:#7d8084;font-size:11px;display:block}
+.khop .noi{height:2px;background:#26282c;position:relative}
+.khop .noi:after{content:"";position:absolute;inset:0;background:var(--bacha);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.chay .khop .noi:after{transform:scaleX(1)}
+.khop.chua .noi:after{background:#f0c04a}
+/* kho hồ sơ */
+.luoi{display:grid;grid-template-columns:90px repeat(4,1fr);gap:6px;font-size:12px}
+.luoi>span{color:#7d8084;padding:4px 0}
+.o2{border-radius:6px;padding:8px;min-height:44px;border:1px solid #26282c;display:flex;flex-direction:column;justify-content:space-between}
+.o2.co{background:#14241c;border-color:#24443a}
+.o2.bs{background:#2a2410;border-color:#4a3f1a}
+.o2.trong{border-style:dashed}
+.o2 small{color:#7d8084;font-size:10.5px}
+.chuyen{margin-top:12px;border:1px solid #26282c;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}
+/* cảnh báo */
+.cb{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid #1d1f22}
+.cb .d{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.cb small{display:block;color:#7d8084;font-size:11.5px}
+.cb .n{margin-left:auto;font-size:11.5px;color:var(--mo);border:1px solid #33363b;border-radius:5px;padding:1px 7px}
+/* cổng */
+.cong{display:flex;flex-direction:column;gap:10px}
+.thanhtai{height:6px;background:#24262a;border-radius:3px;overflow:hidden}
+.thanhtai i{display:block;height:100%;width:0;background:var(--bacha);transition:width 1.8s ease-out}
+.chay .thanhtai i{width:100%}
+.kyt{display:flex;gap:8px;flex-wrap:wrap}
+/* hero ghép */
+.hero-ui{position:relative;max-width:1000px;margin:64px auto 0;display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+.hero-ui .ui:nth-child(2){margin-top:48px}
+.phu-luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.phu-luoi div{border:1px solid var(--vien);border-radius:12px;padding:20px}
+.phu-luoi h3{font-size:16px;font-weight:500;margin-bottom:4px}
+.phu-luoi p{color:var(--mo);font-size:14px}
+.kbd{font-family:ui-monospace,monospace;font-size:12px;border:1px solid #3a3d42;border-radius:4px;padding:0 5px}
+@media(max-width:860px){.hero-ui{grid-template-columns:1fr}.hero-ui .ui:nth-child(2){margin-top:0}.phu-luoi{grid-template-columns:1fr}.ui{font-size:12px}.tab .an{display:none}}
+.tab tr:nth-child(3) .tt{transition-delay:.25s}.tab tr:nth-child(4) .tt{transition-delay:.5s}.tab tr:nth-child(5) .tt{transition-delay:.75s}.khop:nth-child(2) .noi:after{transition-delay:.3s}.khop:nth-child(3) .noi:after{transition-delay:.6s}.khop:nth-child(4) .noi:after{transition-delay:.9s}
+.canh .ui p.nho,.ui p.nho{font-size:11.5px;color:#7d8084}.ui .bd{overflow-x:auto}
+
+.hero{padding:72px 0 40px;text-align:left}
+.hero-chia{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.hero-chu h1{margin:0;max-width:12ch;font-size:clamp(40px,5vw,64px)}
+.hero-chu .sub{margin:20px 0 30px;max-width:40ch}
+.hero-chu .cta{justify-content:flex-start}
+.hero-hinh{position:relative;padding-bottom:118px}
+
+.the-loi{position:absolute;right:-20px;bottom:0;width:min(380px,90%);display:flex;gap:14px;background:#1b221e;border:1px solid #2f5544;border-radius:14px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.the-loi-icon{width:36px;height:36px;border-radius:10px;background:#18352a;color:var(--bacha);display:grid;place-items:center;flex:none}
+.the-loi b{display:block;font-weight:500;font-size:17px}
+.the-loi small{display:block;color:var(--mo);font-size:13px;margin-top:2px;font-variant-numeric:tabular-nums}
+.the-loi p{color:var(--giay);font-size:14px;margin-top:8px}
+@media(max-width:960px){.hero-chia{grid-template-columns:1fr}.hero-hinh>.ui{transform:none}.the-loi{left:0}}
+
+nav{background:var(--than)!important}
+section{padding:96px 0}
+#tinh-nang{padding-top:96px}
+#nen-tang{background:#18191c;border-top:1px solid var(--vien);border-bottom:1px solid var(--vien);margin-top:96px}
+#bang-gia{padding-bottom:0}
+.cuoi{margin-top:96px}
+.tinhnang{display:grid;grid-template-columns:5fr 7fr;gap:40px;margin-top:48px;align-items:start}
+.ds{display:flex;flex-direction:column;gap:4px}
+.tn{all:unset;cursor:pointer;display:block;padding:14px 18px;border-radius:12px;border:1px solid transparent}
+.tn span{display:block;font-size:12px;color:var(--mo);letter-spacing:.02em}
+.tn b{display:block;font-weight:500;font-size:16px;color:var(--mo);margin-top:2px}
+.tn small{display:none;color:var(--mo);font-size:14px;margin-top:6px;line-height:1.5}
+.tn:hover b{color:var(--giay)}
+.tn.bat{background:var(--mat);border-color:var(--vien)}
+.tn.bat span{color:var(--bacha)}
+.tn.bat b{color:var(--giay)}
+.tn.bat small{display:block}
+.tn:focus-visible{outline:2px solid var(--bacha)}
+.panes{position:sticky;top:96px;display:grid}
+.pane{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s}
+.pane.bat{opacity:1;visibility:visible}
+@media(max-width:860px){.tinhnang{grid-template-columns:1fr}.panes{position:static;order:-1}}
+
+.hero-hinh .ui{position:relative}
+.nutkhop{background:var(--bacha);color:var(--than);border-color:var(--bacha);font-weight:500;transition:transform .12s}
+.nutkhop.an{transform:scale(.92)}
+.hcur{position:absolute;width:20px;z-index:6;left:70%;top:75%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transition:left .9s cubic-bezier(.45,0,.2,1),top .9s cubic-bezier(.45,0,.2,1),transform .12s;pointer-events:none}
+.hcur.bam{transform:scale(.8)}
+.hero-hinh .khop .c:last-child{transition:opacity .35s,transform .35s}
+.hero-hinh.cho .khop .c:last-child{opacity:0;transform:translateX(-8px)}
+.hero-hinh.cho .khop .noi:after{transform:scaleX(0)!important}
+.hero-hinh .khop .noi:after{transition:transform .4s}
+.hero-hinh.cho .khop.xong .noi:after{transform:scaleX(1)!important}
+.hero-hinh .the-loi{transition:opacity .4s}
+.hero-hinh.chay2 .the-loi{opacity:0}
+
+.pane .seq{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.pane .chay .seq{opacity:1;transform:none}
+.pane .khop .c:last-child{transition:opacity .35s,transform .35s}
+.pane .ui:not(.chay) .khop .c:last-child{opacity:0;transform:translateX(-8px)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="v" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol></svg>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><img src="img/mark.svg" alt="">Monetax</a>
+  <div class="menu"><a href="#tinh-nang">Tính năng</a><a href="#nen-tang">Mac và Windows</a><a href="#bang-gia">Bảng giá</a></div>
+  <a class="btn nho" href="#tai">Tải miễn phí</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-chia">
+  <div class="hero-chu">
+    <h1>Kế toán trên máy tính mà không tốn đồng nào</h1>
+    <p class="sub">Hóa đơn, ngân hàng, sổ sách và tờ khai trong một kho trên máy bạn.</p>
+  <div class="cta" id="tai">
+    <a class="btn" data-os="mac" href="https://github.com/ImPete96/monetax/releases/latest">
+      <svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9s-2.1-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+      Tải cho macOS</a>
+    <a class="btn phu" data-os="win" href="https://github.com/ImPete96/monetax/releases">
+      <svg viewBox="0 0 24 24"><path d="M3 5.5 10.4 4.5v7H3zm0 13 7.4 1v-7H3zm8.3 1.1L21 21v-8.5h-9.7zm0-15.2v7.1H21V3z"/></svg>
+      Tải cho Windows (beta)</a>
+  </div>
+    <p class="yeucau">Miễn phí 3 kho. macOS 14 trên chip Apple, Windows 10 và 11.</p>
+  </div>
+  <div class="hero-hinh">
+    <div class="ui"><div class="tb"><i></i><i></i><i></i><b>Ngân hàng · khớp giao dịch</b><span class="r"><span class="pill" id="hpill">Chưa khớp 9</span><span class="pill nutkhop" id="hnut">⇄ Khớp</span></span></div><div class="bd"><div class="khop"><div class="c"><small>05/02 · Rút</small>TT HD 0000201 Giấy in A4 · 26.400.000</div><div class="noi"></div><div class="c"><small>Hóa đơn 201</small>26.400.000</div></div><div class="khop"><div class="c"><small>16/02 · Rút</small>TT HD 0000202 mực in · 17.600.000</div><div class="noi"></div><div class="c"><small>Hóa đơn 202</small>17.600.000</div></div><div class="khop"><div class="c"><small>28/02 · Rút</small>Phí quản lý tài khoản · 22.000</div><div class="noi"></div><div class="c"><small>Phí ngân hàng</small>6427</div></div><div class="khop chua"><div class="c"><small>25/03 · Rút</small>Chi lương tháng 3 · 15.000.000</div><div class="noi"></div><div class="c"><small>Chờ bạn chọn</small>tài khoản đối ứng</div></div><p class="nho">Hóa đơn 204 phải thanh toán qua ngân hàng nhưng chưa có giao dịch khớp.</p></div></div>
+    <svg class="hcur" id="hcur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    <div class="the-loi">
+      <span class="the-loi-icon"><svg class="i" viewBox="0 0 24 24"><path d="M7 7h10M7 7l3-3M7 7l3 3M17 17H7M17 17l-3-3M17 17l-3 3"/></svg></span>
+      <div><b>9 giao dịch chưa khớp sổ</b><small>Ngân hàng · đối chiếu với sổ</small><p>Monetax ghép sẵn với hóa đơn, bạn chỉ việc duyệt rồi ghi sổ.</p></div>
+    </div>
+  </div>
+</div></header>
+<section id="tinh-nang"><div class="wrap">
+  <h2>Để bạn tự hiểu sổ sách và thuế của mình</h2>
+  <p class="dan">Mỗi bút toán truy được về hóa đơn hay giao dịch đã sinh ra nó. Bạn thấy vì sao con số ra như vậy, không chỉ con số.</p>
+<div class="tinhnang"><div class="ds"><button class="tn bat" data-i="0"><span>Hóa đơn</span><b>Kéo hóa đơn XML vào, Monetax kiểm trước khi bạn ghi sổ</b><small>Nhập tệp XML hoặc ZIP. Hóa đơn sai chữ ký, sai mã số thuế hay thiếu thông tin được đánh dấu ngay trong bảng.</small></button><button class="tn" data-i="1"><span>Cổng hóa đơn</span><b>Tải hóa đơn thẳng từ cổng, không tải tay từng tệp</b><small>Mở trang hóa đơn điện tử ngay trong app, bạn tự đăng nhập. Monetax dùng phiên đó để tải hóa đơn của kỳ bạn chọn vào kho.</small></button><button class="tn" data-i="2"><span>Bút toán</span><b>Mỗi hóa đơn có sẵn bút toán đề xuất</b><small>Monetax đề xuất tài khoản Nợ, Có cho từng hóa đơn và nhớ lựa chọn của bạn theo người bán. Một cú bấm là ghi cả năm.</small></button><button class="tn" data-i="3"><span>Ngân hàng</span><b>Sao kê ngân hàng tự khớp với hóa đơn còn mở</b><small>Đọc sao kê Excel, CSV, MT940 và camt.053. Monetax ghép giao dịch với hóa đơn, phí, lãi, lương; bạn duyệt rồi ghi sổ.</small></button><button class="tn" data-i="4"><span>Kho hồ sơ</span><b>Kho hồ sơ cho thấy kỳ nào đã khai, kỳ nào còn thiếu</b><small>Kéo cả thư mục tờ khai vào. Monetax xếp theo loại tờ khai và kỳ, đếm lần khai bổ sung, kiểm số chuyển kỳ.</small></button><button class="tn" data-i="5"><span>Việc cần làm</span><b>Một màn cho biết hôm nay cần làm gì</b><small>Hóa đơn lỗi, sổ lệch ngân hàng, tháng chưa khóa sổ, tháng chưa trích khấu hao. Bấm vào là tới đúng chỗ cần sửa.</small></button></div><div class="panes"><div class="pane bat"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Hóa đơn mua vào</b><span class="r"><span class="pill on">Tất cả 4</span><span class="pill">Có lỗi 1</span><span class="pill">Cần xem 2</span></span></div>
+<div class="bd"><table class="tab"><tr><th class="an">Ngày</th><th>Số</th><th>Người bán</th><th class="so an">Chưa thuế</th><th class="so an">Thuế</th><th class="so">Tổng</th><th>Kiểm</th></tr><tr><td class="an">03/02</td><td>201</td><td class="ten">Công ty TNHH Thương mại</td><td class="so an">24.000.000</td><td class="so an">2.400.000</td><td class="so">26.400.000</td><td><span class="tt ca">Cần xem</span></td></tr><tr><td class="an">14/02</td><td>202</td><td class="ten">Công ty CP Văn phòng phẩm</td><td class="so an">16.000.000</td><td class="so an">1.600.000</td><td class="so">17.600.000</td><td><span class="tt ca">Cần xem</span></td></tr><tr><td class="an">02/03</td><td>203</td><td class="ten">Công ty TNHH Dịch vụ</td><td class="so an">3.200.000</td><td class="so an">256.000</td><td class="so">3.456.000</td><td><span class="tt ok">✓ Hợp lệ</span></td></tr><tr><td class="an">19/03</td><td>204</td><td class="ten">Công ty TNHH Thương mại</td><td class="so an">9.800.000</td><td class="so an">980.000</td><td class="so">10.780.000</td><td><span class="tt loi">Lỗi chữ ký</span></td></tr></table></div></div></div><div class="pane"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Cổng hóa đơn</b></div><div class="bd cong"><div style="display:flex;justify-content:space-between"><span>Đã đăng nhập bằng tài khoản của bạn</span><span class="tt ok">✓ Phiên hợp lệ</span></div><div class="kyt"><span class="pill on">Mua vào</span><span class="pill">Bán ra</span><span class="pill on">Tháng 3/2026</span></div><div class="thanhtai"><i></i></div><div style="display:flex;justify-content:space-between;color:var(--mo);font-size:12px"><span>Đang tải hóa đơn của kỳ</span><span>vào kho</span></div><p class="nho">Bạn tự đăng nhập. Monetax không lưu mật khẩu.</p></div></div></div><div class="pane"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Hạch toán · HĐ 203</b></div><div class="bd">
+<div style="color:var(--mo);font-size:12px">Công ty TNHH Dịch vụ · 3.456.000</div>
+<div class="bt"><div><small>Nợ</small><b class="tk">6422</b> <span style="color:var(--mo)">3.200.000</span></div><div><small>Có</small><b class="tk">331</b> <span style="color:var(--mo)">3.456.000</span></div>
+<div><small>Nợ</small><b class="tk">1331</b> <span style="color:var(--mo)">256.000</span></div><div style="border-style:dashed"><small>Nhớ theo người bán</small><b style="font-size:13px">Lần sau tự chọn 6422</b></div></div>
+<p class="nho">Bút toán đề xuất. Bạn sửa tài khoản Nợ nếu cần, rồi ghi sổ.</p></div></div></div><div class="pane"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Ngân hàng · khớp giao dịch</b><span class="r"><span class="pill">Chưa khớp 9</span></span></div><div class="bd"><div class="khop"><div class="c"><small>05/02 · Rút</small>TT HD 0000201 Giấy in A4 · 26.400.000</div><div class="noi"></div><div class="c"><small>Hóa đơn 201</small>26.400.000</div></div><div class="khop"><div class="c"><small>16/02 · Rút</small>TT HD 0000202 mực in · 17.600.000</div><div class="noi"></div><div class="c"><small>Hóa đơn 202</small>17.600.000</div></div><div class="khop"><div class="c"><small>28/02 · Rút</small>Phí quản lý tài khoản · 22.000</div><div class="noi"></div><div class="c"><small>Phí ngân hàng</small>6427</div></div><div class="khop chua"><div class="c"><small>25/03 · Rút</small>Chi lương tháng 3 · 15.000.000</div><div class="noi"></div><div class="c"><small>Chờ bạn chọn</small>tài khoản đối ứng</div></div><p class="nho">Hóa đơn 204 phải thanh toán qua ngân hàng nhưng chưa có giao dịch khớp.</p></div></div></div><div class="pane"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Kho hồ sơ · 2026</b></div><div class="bd"><div class="luoi"><span></span><span>Quý 1</span><span>Quý 2</span><span>Quý 3</span><span>Quý 4</span><span>01/GTGT</span><div class="o2 co"><b style="font-weight:500">Lần đầu</b><small>1 lần</small></div><div class="o2 bs"><b style="font-weight:500">Bổ sung</b><small>2 lần</small></div><div class="o2 co"><b style="font-weight:500">Lần đầu</b><small>1 lần</small></div><div class="o2 trong"><b style="font-weight:500">Chưa có</b><small></small></div><span>05/KK-TNCN</span><div class="o2 co"><b style="font-weight:500">Lần đầu</b><small>1 lần</small></div><div class="o2 co"><b style="font-weight:500">Lần đầu</b><small>1 lần</small></div><div class="o2 trong"><b style="font-weight:500">Chưa có</b><small></small></div><div class="o2 trong"><b style="font-weight:500">Chưa có</b><small></small></div></div><div class="chuyen"><span>Chuyển kỳ Quý 2 → Quý 3 · [22] = [43]</span><span class="tt ok">✓ Khớp</span></div></div></div></div><div class="pane"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Việc cần làm</b></div><div class="bd" style="padding-top:4px"><div class="cb"><span class="d" style="background:#ff8a80"></span><div>Hóa đơn có lỗi<small>Hóa đơn</small></div><span class="n">1</span></div><div class="cb"><span class="d" style="background:#ff8a80"></span><div>Tiền gửi lệch với sổ<small>Ngân hàng</small></div><span class="n">1</span></div><div class="cb"><span class="d" style="background:#f0c04a"></span><div>Hóa đơn chờ ghi sổ<small>Đã có đề xuất hạch toán</small></div><span class="n">6</span></div><div class="cb"><span class="d" style="background:#f0c04a"></span><div>Giao dịch ngân hàng chờ khớp<small>Ngân hàng</small></div><span class="n">9</span></div><div class="cb"><span class="d" style="background:#7d8084"></span><div>Tháng chưa trích khấu hao<small>Tài sản cố định</small></div><span class="n">9 tháng</span></div></div></div></div></div></div>
+  <div class="phu-luoi">
+    <div><h3>Sổ cái và báo cáo tài chính</h3><p>Kết chuyển cuối kỳ, khóa sổ theo tháng, B01 và B02 có cột kỳ trước.</p></div>
+    <div><h3>Quỹ, công nợ, vật tư, tài sản</h3><p>Tồn quỹ từng ngày, sổ chi tiết theo đối tượng, giá xuất bình quân, khấu hao theo ngày.</p></div>
+    <div><h3>Tìm mọi thứ bằng <span class="kbd">⌘K</span></h3><p>Trang, tài khoản, đối tượng, số chứng từ, số hóa đơn trong một ô tìm.</p></div>
+  </div>
+  <p class="nho" style="margin-top:18px">Số liệu trên các hình minh họa lấy từ một kho giả lập.</p>
+</div></section>
+
+<section id="nen-tang"><div class="wrap">
+  <h2>Chạy trên Mac và Windows, cùng một kho</h2>
+  <p class="dan">Hai bản tính bằng cùng một lõi nên số liệu khớp nhau. Bản sao lưu tạo trên Mac khôi phục được trên Windows.</p>
+  <div class="nen">
+    <div class="the"><h3>macOS <small>bản 1.1</small></h3>
+      <ul><li>Đủ tính năng: kho hồ sơ, hóa đơn, ngân hàng, sổ sách, báo cáo</li><li>macOS 14 trở lên, máy Mac chip Apple</li><li>Tự cập nhật trong app</li></ul>
+      <a class="btn" href="https://github.com/ImPete96/monetax/releases/latest">Tải cho macOS</a></div>
+    <div class="the"><h3>Windows <small>bản 2.0 beta</small></h3>
+      <ul><li>Kho hồ sơ, trình xem tờ khai, hóa đơn, ngân hàng, sao lưu</li><li>Windows 10 và 11, cài không cần quyền quản trị</li><li>Sổ sách và lập tờ khai đang hoàn thiện</li></ul>
+      <a class="btn phu" href="https://github.com/ImPete96/monetax/releases">Tải bản beta</a></div>
+  </div>
+</div></section>
+
+<section id="bang-gia"><div class="wrap">
+  <div class="gia-dau">
+    <h2>Miễn phí cho sổ của bạn. Pro và Max cho người làm nhiều hơn.</h2>
+    <p class="dan">Mỗi người nộp thuế là một kho. Gói trả phí mở thêm kho và Trợ lý AI.</p>
+  </div>
+  <div class="gia">
+    <article class="goi">
+      <h3>Miễn phí</h3>
+      <p class="mota">Cho người tự làm sổ cho mình.</p>
+      <p class="tien">0đ</p>
+      <p class="dk">Không giới hạn thời gian.</p>
+      <ul><li><svg class="i"><use href="#v"/></svg>Tối đa 3 kho</li><li><svg class="i"><use href="#v"/></svg>Đủ tính năng sổ sách, hóa đơn, ngân hàng</li></ul>
+      <a class="btn" href="#tai">Tải miễn phí</a>
+    </article>
+    <article class="goi noi">
+      <h3>Pro <span class="nhan">Sắp ra mắt</span></h3>
+      <p class="mota">Cho kế toán làm sổ cho nhiều khách.</p>
+      <p class="tien">Sắp công bố</p>
+      <p class="dk">Trả theo năm.</p>
+      <ul><li><svg class="i"><use href="#v"/></svg>Tối đa 20 kho</li><li><svg class="i"><use href="#v"/></svg>Trợ lý AI ngay trong app</li></ul>
+      <span class="btn tat">Sắp ra mắt</span>
+    </article>
+    <article class="goi">
+      <h3>Max <span class="nhan">Sắp ra mắt</span></h3>
+      <p class="mota">Cho văn phòng có nhiều người làm.</p>
+      <p class="tien">Sắp công bố</p>
+      <p class="dk">Trả theo năm.</p>
+      <ul><li><svg class="i"><use href="#v"/></svg>Không giới hạn kho</li><li><svg class="i"><use href="#v"/></svg>Trợ lý AI với hạn mức cao hơn</li><li><svg class="i"><use href="#v"/></svg>Nhiều máy, nhiều người dùng</li></ul>
+      <span class="btn tat">Sắp ra mắt</span>
+    </article>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="cuoi">
+  <h2>Tải về và mở kho đầu tiên</h2>
+  <p class="dan">Lần đầu mở, máy có thể hỏi xác nhận vì app chưa ký mã thương mại. Trên Mac, bấm chuột phải vào app rồi chọn Mở.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/ImPete96/monetax/releases/latest">Tải cho macOS</a>
+    <a class="btn phu" href="https://github.com/ImPete96/monetax/releases">Tải cho Windows (beta)</a>
+  </div>
+</div>
+<footer><span>© 2026 Monetax. Phần mềm độc lập.</span><span>Nội dung tổng hợp từ nguồn công khai. Không phải tư vấn pháp lý.</span></footer>
+</div>
+
+<script>
+if(/Windows/.test(navigator.userAgent)){const c=document.getElementById('tai'),w=c.querySelector('[data-os=win]'),m=c.querySelector('[data-os=mac]');c.prepend(w);w.classList.remove('phu');m.classList.add('phu')}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('chay');io.unobserve(e.target)}}),{threshold:.35});document.querySelectorAll('.ui').forEach(u=>io.observe(u));
+const tn=[...document.querySelectorAll('.tn')],pn=[...document.querySelectorAll('.pane')];let ti=0,tt;
+var chon=function(i,tu){ti=i;tn.forEach((b,k)=>b.classList.toggle('bat',k===i));pn.forEach((p,k)=>{p.classList.toggle('bat',k===i);p.querySelector('.ui').classList.remove('chay');if(k===i)requestAnimationFrame(()=>p.querySelector('.ui').classList.add('chay'))});clearTimeout(tt);if(!tu)tt=setTimeout(()=>chon((ti+1)%tn.length),6000)};
+// Mockup tính năng tự chạy mỗi lần mục được chọn
+const SEQ=['.tab tr:not(:first-child)','.cong>*','.bt>div,.nho','.khop','.luoi .o2,.chuyen','.cb'];
+pn.forEach((p,k)=>{p.querySelectorAll(SEQ[k]).forEach((el,n)=>{el.classList.add('seq');el.style.transitionDelay=(n*0.18)+'s'})});
+document.querySelectorAll('.pane .khop').forEach((el,n)=>{const c=el.querySelector('.c:last-child');c.style.transitionDelay=(0.4+(n%4)*0.35)+'s';el.querySelector('.noi').style.setProperty('transition-delay',(0.6+(n%4)*0.35)+'s')});
+const congTxt=pn[1]&&pn[1].querySelector('.thanhtai+div span');
+const _chon=chon;chon=function(i,tu){_chon(i,tu);if(congTxt){congTxt.textContent='Đang tải hóa đơn của kỳ';if(i===1)setTimeout(()=>{if(ti===1)congTxt.textContent='Đã tải 2 hóa đơn tháng 3'},2600)}};
+tn.forEach((b,k)=>b.onclick=()=>chon(k,true));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();chon(0)}},{threshold:.3}).observe(document.querySelector('.tinhnang'));
+// Màn đầu: mockup khớp ngân hàng tự chạy
+(async()=>{const H=document.querySelector('.hero-hinh');if(!H||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const cur=document.getElementById('hcur'),nut=document.getElementById('hnut'),pill=document.getElementById('hpill'),u=H.querySelector('.ui'),ks=[...H.querySelectorAll('.khop')];
+const ngu=ms=>new Promise(r=>setTimeout(r,ms));
+const toi=async el=>{const r=el.getBoundingClientRect(),h=H.getBoundingClientRect();cur.style.left=(r.left-h.left+r.width*.5)+'px';cur.style.top=(r.top-h.top+r.height*.55)+'px';await ngu(950)};
+const bam=async()=>{cur.classList.add('bam');await ngu(140);cur.classList.remove('bam');await ngu(200)};
+u.classList.add('chay');
+for(;;){
+  H.classList.add('cho');H.classList.remove('chay2');pill.textContent='Chưa khớp 9';ks.forEach(k=>k.classList.remove('xong'));
+  cur.style.left='75%';cur.style.top='80%';await ngu(2200);
+  await toi(nut);nut.classList.add('an');await bam();nut.classList.remove('an');H.classList.add('chay2');
+  for(const k of ks){k.querySelector('.c:last-child').style.opacity=1;k.querySelector('.c:last-child').style.transform='none';k.classList.add('xong');await ngu(450)}
+  H.classList.remove('cho');ks.forEach(k=>{k.querySelector('.c:last-child').style.cssText=''});
+  pill.textContent='Đề xuất 3 cặp · 1 chờ chọn';await ngu(900);
+  await toi(ks[3].querySelector('.c:last-child'));await bam();await ngu(2600);
+}})();
+</script>
+</body>
+</html>
