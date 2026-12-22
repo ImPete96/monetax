@@ -355,22 +355,23 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
       <a class="btn" href="#tai">Tải miễn phí</a>
     </article>
     <article class="goi noi">
-      <h3>Pro <span class="nhan">Đặt trước</span></h3>
-      <p class="mota">Cho kế toán làm sổ cho nhiều khách.</p>
-      <p class="tien">599.000đ <small style="font-size:15px;color:var(--mo);font-weight:400;text-decoration:line-through">999.000đ</small></p>
-      <p class="dk">Năm đầu, giá đặt trước cho 100 người đầu tiên. Từ năm thứ hai 999.000đ/năm.</p>
-      <ul><li><svg class="i"><use href="#v"/></svg>Tối đa 20 kho, dùng ngay khi đặt</li><li><svg class="i"><use href="#v"/></svg>Trợ lý AI ngay trong app, mở khi ra mắt</li></ul>
-      <a class="btn" id="datTruoc" href="https://docs.google.com/forms/d/e/1FAIpQLSd88LfsHEs8NQ-G74nWlBIhZBBUbQazqcHEIajEvWBQ1hrvxg/viewform" target="_blank" rel="noopener">Đặt trước Pro</a>
+      <h3>Founder <span class="nhan">100 suất</span></h3>
+      <p class="mota">Cho 100 người đồng hành đầu tiên.</p>
+      <p class="tien">599.000đ <small style="font-size:15px;color:var(--mo);font-weight:400">/năm</small></p>
+      <p class="dk">Khóa giá trọn đời, gia hạn vẫn 599.000đ. Mở bán khi Trợ lý AI có trong app, giữ suất chưa cần trả tiền.</p>
+      <ul><li><svg class="i"><use href="#v"/></svg>Toàn bộ quyền của gói Pro</li><li><svg class="i"><use href="#v"/></svg>Tối đa 20 kho</li><li><svg class="i"><use href="#v"/></svg>Trợ lý AI ngay trong app</li><li><svg class="i"><use href="#v"/></svg>Huy hiệu Founder đánh số từ 1 đến 100</li></ul>
+      <a class="btn" id="datTruoc" href="https://docs.google.com/forms/d/e/1FAIpQLSd88LfsHEs8NQ-G74nWlBIhZBBUbQazqcHEIajEvWBQ1hrvxg/viewform" target="_blank" rel="noopener">Giữ suất Founder</a>
     </article>
     <article class="goi">
-      <h3>Max <span class="nhan">Sắp ra mắt</span></h3>
-      <p class="mota">Cho văn phòng có nhiều người làm.</p>
-      <p class="tien">Sắp công bố</p>
+      <h3>Pro <span class="nhan">Sắp ra mắt</span></h3>
+      <p class="mota">Cho kế toán làm sổ cho nhiều khách.</p>
+      <p class="tien">999.000đ <small style="font-size:15px;color:var(--mo);font-weight:400">/năm</small></p>
       <p class="dk">Trả theo năm.</p>
-      <ul><li><svg class="i"><use href="#v"/></svg>Không giới hạn kho</li><li><svg class="i"><use href="#v"/></svg>Trợ lý AI với hạn mức cao hơn</li><li><svg class="i"><use href="#v"/></svg>Nhiều máy, nhiều người dùng</li></ul>
+      <ul><li><svg class="i"><use href="#v"/></svg>Tối đa 20 kho</li><li><svg class="i"><use href="#v"/></svg>Trợ lý AI ngay trong app</li></ul>
       <span class="btn tat">Sắp ra mắt</span>
     </article>
   </div>
+  <div class="them"><div><h3>Max</h3><p>Cho văn phòng có nhiều người làm: không giới hạn kho, nhiều máy, nhiều người dùng, Trợ lý AI với hạn mức cao hơn.</p></div><span>Sắp công bố</span></div>
 </div></section>
 
 <div class="wrap"><div class="cuoi">
@@ -411,7 +412,7 @@ document.getElementById('guiLink').onclick=async()=>{if(navigator.share){try{awa
 // Umami: đếm các nút chính
 const dem=(sel,ten)=>document.querySelectorAll(sel).forEach(e=>e.addEventListener('click',()=>window.umami&&umami.track(ten)));
 dem('a[href*="releases/latest"]','tai-macos');
-dem('#guiLink','gui-link');dem('#datTruoc','dat-truoc-pro');dem('#chepLink','chep-link');
+dem('#guiLink','gui-link');dem('#datTruoc','giu-suat-founder');dem('#chepLink','chep-link');
 // Màn đầu: mockup khớp ngân hàng tự chạy
 (async()=>{const H=document.querySelector('.hero-hinh');if(!H||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const cur=document.getElementById('hcur'),nut=document.getElementById('hnut'),pill=document.getElementById('hpill'),u=H.querySelector('.ui'),ks=[...H.querySelectorAll('.khop')];
