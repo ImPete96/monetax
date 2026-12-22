@@ -46,6 +46,7 @@ h1{font-size:clamp(40px,6vw,72px);line-height:1.05;font-weight:500;letter-spacin
 .sub{color:var(--mo);font-size:clamp(17px,2vw,19px);max-width:56ch;margin:22px auto 32px;text-wrap:balance}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .yeucau{color:var(--mo);font-size:14px;margin-top:16px}
+.ghi-dl{color:var(--mo);font-size:14px;margin-top:6px}.ghi-dl a{text-decoration:underline;text-underline-offset:3px}
 
 .san{position:relative;margin:64px auto 0;max-width:980px}
 .manhinh{background:#0b0c0d;border:2px solid #3a3d42;border-radius:20px 20px 6px 6px;padding:2.2% 2.2% 3%;box-shadow:0 40px 100px rgba(0,0,0,.55)}
@@ -176,12 +177,7 @@ footer{color:var(--mo);font-size:13px;padding:28px 0 48px;border-top:1px solid v
 /* hero ghép */
 .hero-ui{position:relative;max-width:1000px;margin:64px auto 0;display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
 .hero-ui .ui:nth-child(2){margin-top:48px}
-.phu-luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
-.phu-luoi div{border:1px solid var(--vien);border-radius:12px;padding:20px}
-.phu-luoi h3{font-size:16px;font-weight:500;margin-bottom:4px}
-.phu-luoi p{color:var(--mo);font-size:14px}
-.kbd{font-family:ui-monospace,monospace;font-size:12px;border:1px solid #3a3d42;border-radius:4px;padding:0 5px}
-@media(max-width:860px){.hero-ui{grid-template-columns:1fr}.hero-ui .ui:nth-child(2){margin-top:0}.phu-luoi{grid-template-columns:1fr}.ui{font-size:12px}.tab .an{display:none}}
+@media(max-width:860px){.hero-ui{grid-template-columns:1fr}.hero-ui .ui:nth-child(2){margin-top:0}.ui{font-size:12px}.tab .an{display:none}}
 .tab tr:nth-child(3) .tt{transition-delay:.25s}.tab tr:nth-child(4) .tt{transition-delay:.5s}.tab tr:nth-child(5) .tt{transition-delay:.75s}.khop:nth-child(2) .noi:after{transition-delay:.3s}.khop:nth-child(3) .noi:after{transition-delay:.6s}.khop:nth-child(4) .noi:after{transition-delay:.9s}
 .canh .ui p.nho,.ui p.nho{font-size:11.5px;color:#7d8084}.ui .bd{overflow-x:auto}
 
@@ -262,7 +258,6 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
  .tn span{font-size:14px;color:var(--giay)}.tn b,.tn small,.tn.bat small{display:none}
  .tn.bat{background:#18352a;border-color:#2f5544}.tn.bat span{color:var(--bacha)}
  .panes{order:0}
- .phu-luoi{gap:10px}
  #nen-tang .dan,#nen-tang ul{font-size:14px}
  .gia{gap:12px}
  .cuoi{padding:64px 0}
@@ -270,6 +265,12 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
 }
 .toast-dt{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#1f2a24;border:1px solid #2f5544;color:var(--giay);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;z-index:20}
 .toast-dt.hien{opacity:1}
+.ngoai-ra{margin-top:40px}.ngoai-ra h3{font-size:18px;font-weight:500;margin-bottom:10px}
+.ngoai-ra ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ngoai-ra li{position:relative;padding-left:18px;color:var(--mo);font-size:15px}
+.ngoai-ra li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--bacha)}
+/* Điện thoại: khung minh họa cao theo tab đang mở, không chừa chỗ cho tab cao nhất */
+@media(max-width:860px){.pane:not(.bat){display:none}.ngoai-ra{margin-top:28px}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ea5718c0-bfc0-4d43-9e2a-fb1f309608aa"></script>
 </head>
@@ -300,6 +301,7 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
     </div>
     <p class="dt-ghi">Monetax chạy trên máy Mac, bản Windows sắp có. Gửi link sang máy tính để tải về.</p>
     <p class="yeucau">Miễn phí 3 kho. Cần macOS 14 trở lên, máy Mac chip Apple.</p>
+    <p class="ghi-dl">Sổ sách của bạn nằm trên máy bạn. Xem <a href="chinh-sach-du-lieu.html">Chính sách dữ liệu</a> và <a href="dieu-khoan.html">Điều khoản sử dụng</a>.</p>
   </div>
   <div class="hero-hinh">
     <div class="ui"><div class="tb"><i></i><i></i><i></i><b>Ngân hàng · khớp giao dịch</b><span class="r"><span class="pill" id="hpill">Chưa khớp 9</span><span class="pill nutkhop" id="hnut">⇄ Khớp</span></span></div><div class="bd"><div class="khop"><div class="c"><small>05/02 · Rút</small>TT HD 0000201 Giấy in A4 · 26.400.000</div><div class="noi"></div><div class="c"><small>Hóa đơn 201</small>26.400.000</div></div><div class="khop"><div class="c"><small>16/02 · Rút</small>TT HD 0000202 mực in · 17.600.000</div><div class="noi"></div><div class="c"><small>Hóa đơn 202</small>17.600.000</div></div><div class="khop"><div class="c"><small>28/02 · Rút</small>Phí quản lý tài khoản · 22.000</div><div class="noi"></div><div class="c"><small>Phí ngân hàng</small>6427</div></div><div class="khop chua"><div class="c"><small>25/03 · Rút</small>Chi lương tháng 3 · 15.000.000</div><div class="noi"></div><div class="c"><small>Chờ bạn chọn</small>tài khoản đối ứng</div></div><p class="nho">Hóa đơn 204 phải thanh toán qua ngân hàng nhưng chưa có giao dịch khớp.</p></div></div>
@@ -319,10 +321,13 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
 <div class="bt"><div><small>Nợ</small><b class="tk">6422</b> <span style="color:var(--mo)">3.200.000</span></div><div><small>Có</small><b class="tk">331</b> <span style="color:var(--mo)">3.456.000</span></div>
 <div><small>Nợ</small><b class="tk">1331</b> <span style="color:var(--mo)">256.000</span></div><div style="border-style:dashed"><small>Nhớ theo người bán</small><b style="font-size:13px">Lần sau tự chọn 6422</b></div></div>
 <p class="nho">Bút toán đề xuất. Bạn sửa tài khoản Nợ nếu cần, rồi ghi sổ.</p></div></div></div><div class="pane"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Ngân hàng · khớp giao dịch</b><span class="r"><span class="pill">Chưa khớp 9</span></span></div><div class="bd"><div class="khop"><div class="c"><small>05/02 · Rút</small>TT HD 0000201 Giấy in A4 · 26.400.000</div><div class="noi"></div><div class="c"><small>Hóa đơn 201</small>26.400.000</div></div><div class="khop"><div class="c"><small>16/02 · Rút</small>TT HD 0000202 mực in · 17.600.000</div><div class="noi"></div><div class="c"><small>Hóa đơn 202</small>17.600.000</div></div><div class="khop"><div class="c"><small>28/02 · Rút</small>Phí quản lý tài khoản · 22.000</div><div class="noi"></div><div class="c"><small>Phí ngân hàng</small>6427</div></div><div class="khop chua"><div class="c"><small>25/03 · Rút</small>Chi lương tháng 3 · 15.000.000</div><div class="noi"></div><div class="c"><small>Chờ bạn chọn</small>tài khoản đối ứng</div></div><p class="nho">Hóa đơn 204 phải thanh toán qua ngân hàng nhưng chưa có giao dịch khớp.</p></div></div></div><div class="pane"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Kho hồ sơ · 2026</b></div><div class="bd"><div class="luoi"><span></span><span>Quý 1</span><span>Quý 2</span><span>Quý 3</span><span>Quý 4</span><span>01/GTGT</span><div class="o2 co"><b style="font-weight:500">Lần đầu</b><small>1 lần</small></div><div class="o2 bs"><b style="font-weight:500">Bổ sung</b><small>2 lần</small></div><div class="o2 co"><b style="font-weight:500">Lần đầu</b><small>1 lần</small></div><div class="o2 trong"><b style="font-weight:500">Chưa có</b><small></small></div><span>05/KK-TNCN</span><div class="o2 co"><b style="font-weight:500">Lần đầu</b><small>1 lần</small></div><div class="o2 co"><b style="font-weight:500">Lần đầu</b><small>1 lần</small></div><div class="o2 trong"><b style="font-weight:500">Chưa có</b><small></small></div><div class="o2 trong"><b style="font-weight:500">Chưa có</b><small></small></div></div><div class="chuyen"><span>Chuyển kỳ Quý 2 → Quý 3 · [22] = [43]</span><span class="tt ok">✓ Khớp</span></div></div></div></div><div class="pane"><div class="ui"><div class="tb"><i></i><i></i><i></i><b>Việc cần làm</b></div><div class="bd" style="padding-top:4px"><div class="cb"><span class="d" style="background:#ff8a80"></span><div>Hóa đơn có lỗi<small>Hóa đơn</small></div><span class="n">1</span></div><div class="cb"><span class="d" style="background:#ff8a80"></span><div>Tiền gửi lệch với sổ<small>Ngân hàng</small></div><span class="n">1</span></div><div class="cb"><span class="d" style="background:#f0c04a"></span><div>Hóa đơn chờ ghi sổ<small>Đã có đề xuất hạch toán</small></div><span class="n">6</span></div><div class="cb"><span class="d" style="background:#f0c04a"></span><div>Giao dịch ngân hàng chờ khớp<small>Ngân hàng</small></div><span class="n">9</span></div><div class="cb"><span class="d" style="background:#7d8084"></span><div>Tháng chưa trích khấu hao<small>Tài sản cố định</small></div><span class="n">9 tháng</span></div></div></div></div></div></div>
-  <div class="phu-luoi">
-    <div><h3>Sổ cái và báo cáo tài chính</h3><p>Kết chuyển cuối kỳ, khóa sổ theo tháng, B01 và B02 có cột kỳ trước.</p></div>
-    <div><h3>Quỹ, công nợ, vật tư, tài sản</h3><p>Tồn quỹ từng ngày, sổ chi tiết theo đối tượng, giá xuất bình quân, khấu hao theo ngày.</p></div>
-    <div><h3>Tìm mọi thứ bằng <span class="kbd">⌘K</span></h3><p>Trang, tài khoản, đối tượng, số chứng từ, số hóa đơn trong một ô tìm.</p></div>
+  <div class="ngoai-ra">
+    <h3>Ngoài ra còn có</h3>
+    <ul>
+      <li>Sổ cái, bảng cân đối kế toán và báo cáo kết quả kinh doanh, có cột so với kỳ trước</li>
+      <li>Tiền mặt còn bao nhiêu từng ngày, ai đang nợ mình, mình đang nợ ai</li>
+      <li>Hàng tồn kho và khấu hao tài sản</li>
+    </ul>
   </div>
   <p class="nho" style="margin-top:18px">Số liệu trên các hình minh họa lấy từ một kho giả lập.</p>
 </div></section>
@@ -382,13 +387,13 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
     <span class="btn tat">Windows: sắp có</span>
   </div>
 </div>
-<footer><span>© 2026 Monetax. Phần mềm độc lập.</span><span>Nội dung tổng hợp từ nguồn công khai. Không phải tư vấn pháp lý.</span></footer>
+<footer><span>© 2026 Monetax. Phần mềm độc lập.</span><a href="chinh-sach-du-lieu.html" style="text-decoration:underline">Chính sách dữ liệu</a><a href="dieu-khoan.html" style="text-decoration:underline">Điều khoản sử dụng</a><span>Nội dung tổng hợp từ nguồn công khai. Không phải tư vấn pháp lý, tư vấn thuế.</span></footer>
 </div>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('chay');io.unobserve(e.target)}}),{threshold:.35});document.querySelectorAll('.ui').forEach(u=>io.observe(u));
 const tn=[...document.querySelectorAll('.tn')],pn=[...document.querySelectorAll('.pane')];let ti=0,tt;
-var chon=function(i,tu){ti=i;tn.forEach((b,k)=>b.classList.toggle('bat',k===i));pn.forEach((p,k)=>{p.classList.toggle('bat',k===i);p.querySelector('.ui').classList.remove('chay');if(k===i)setTimeout(()=>p.querySelector('.ui').classList.add('chay'),30)});clearTimeout(tt);if(!tu)tt=setTimeout(()=>chon((ti+1)%tn.length),6000)};
+var chon=function(i,tu){ti=i;tn.forEach((b,k)=>b.classList.toggle('bat',k===i));pn.forEach((p,k)=>{p.classList.toggle('bat',k===i);p.querySelector('.ui').classList.remove('chay');if(k===i)setTimeout(()=>p.querySelector('.ui').classList.add('chay'),30)});clearTimeout(tt);if(!tu&&innerWidth>860)tt=setTimeout(()=>chon((ti+1)%tn.length),6000)};
 // Mockup tính năng tự chạy mỗi lần mục được chọn
 const SEQ=['.tab tr:not(:first-child)','.cong>*','.bt>div,.nho','.khop','.luoi .o2,.chuyen','.cb'];
 pn.forEach((p,k)=>{p.querySelectorAll(SEQ[k]).forEach((el,n)=>{el.classList.add('seq');el.style.transitionDelay=(n*0.18)+'s'})});
