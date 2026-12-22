@@ -11,37 +11,38 @@ App macOS miễn phí để lưu, xem hồ sơ thuế và ghi sổ kế toán ch
 
 **Kế toán trên Mac mà không tốn đồng nào**
 
-Monetax không phải phần mềm của Cục Thuế. App không thay thế HTKK, iTaxViewer hay cổng thuế điện tử, và không nộp
-tờ khai thay bạn.
+Monetax không phải phần mềm của Cục Thuế. App không thay thế HTKK, iTaxViewer hay cổng thuế điện tử, không lập và không nộp
+tờ khai thay bạn. Gói Miễn phí tạo được tối đa 3 kho, gói Pro tối đa 20 kho.
 
-## App làm gì (bản 1.0)
+## App làm gì (bản 1.2)
 
 - **Kho hồ sơ và trình xem tờ khai.** Kéo thả tờ khai XML đã nộp hoặc cả thư mục. App xếp theo loại tờ khai và kỳ,
   kiểm số chuyển kỳ (01/GTGT), so chỉ tiêu giữa các lần khai. Xem tờ khai bằng biểu mẫu của Cục Thuế, kiểm chữ ký số,
   in và xuất PDF.
-- **Hóa đơn điện tử.** Nhập XML/ZIP, kiểm lỗi và chữ ký, tổng hợp theo tháng, đề xuất bút toán.
+- **Giấy nộp tiền.** Xếp theo sắc thuế, đối chiếu với giao dịch ngân hàng và sổ kế toán.
+- **Hóa đơn điện tử.** Nhập XML/ZIP, kiểm lỗi và chữ ký, tổng hợp theo tháng, đề xuất bút toán,
+  xuất bảng kê ra Excel.
 - **Ngân hàng.** Đọc sao kê Excel (.xlsx), CSV, MT940, camt.053 và PDF dạng chữ của một số ngân hàng; khớp giao dịch
   với hóa đơn; ghi sổ.
 - **Sổ kế toán** theo TT 99/2025, TT 133/2016 và sổ hộ kinh doanh theo TT 152/2025: chứng từ, sổ cái, sổ quỹ, công
-  nợ, vật tư, tài sản cố định, kết chuyển, khóa sổ, báo cáo tài chính. In, xuất CSV và Excel.
+  nợ, vật tư, tài sản cố định, kết chuyển, khóa sổ, báo cáo tài chính. Đổi chế độ sổ giữa TT 133 và TT 99 khi sang
+  năm mới. In, xuất CSV và Excel.
 - **Hộ kinh doanh trường hợp B và C.** Có đề xuất ngành nghề, tỷ lệ thuế; GTGT và TNCN được tính theo ngưỡng doanh thu
   1 tỷ đồng/năm.
-- **Cài đặt dạng thẻ:** giao diện, cỡ chữ, người nộp thuế, sổ kế toán, sao lưu và hệ thống.
-- **Cảnh báo, Tổng quan, bảng lệnh ⌘K.**
-- **Lập tờ khai: Chưa hỗ trợ** (từ bản 1.0.1). Cục Thuế chỉ nhận tờ khai theo Thông tư 89; trang Lập tờ khai liệt kê
-  các mẫu để tra cứu và mở Thuế điện tử hoặc Cổng Dịch vụ công để khai trực tiếp.
+- **Cài đặt dạng thẻ:** giao diện, cỡ chữ, người nộp thuế, sổ kế toán, giấy phép, sao lưu và hệ thống.
+- **Cảnh báo, Tổng quan, bảng lệnh ⌘K.** Danh sách người nộp thuế có số cảnh báo của từng kho.
 - **Ô tiền.** Khi gõ số tiền, ô tự thêm dấu chấm phân nhóm.
-- **Cổng hóa đơn (thử nghiệm).** Mở trang hóa đơn điện tử của Cục Thuế trong app; bạn tự đăng nhập, app dùng
-  phiên đó để tải hóa đơn. Phần này chưa được xác minh bằng một lần dùng thật, có thể không chạy.
+- **Cổng hóa đơn.** Mở trang hóa đơn điện tử của Cục Thuế trong app; bạn tự đăng nhập, app dùng phiên đó để tải hóa
+  đơn theo từng tháng, dừng rồi tải tiếp được.
+- **Cổng thuế.** Mở Thuế điện tử hoặc Dịch vụ công thuế trong app; bạn tự đăng nhập, tệp tải về được đưa vào Kho hồ sơ.
 
-Chưa có trong 1.0: lập tờ khai; hướng dẫn cho người mới; sổ HKD S3a; chuyển sổ giữa TT 133 và TT 99; đổi sổ HKD trường hợp
-B ↔ C khi đã có số liệu; cửa sổ eTax; cập nhật mẫu HTKK trong app; cảnh báo từng kho trên danh sách người nộp thuế;
-đề xuất nghiệp vụ mua vào/sao kê và nối TSCĐ cho HKD C. Cổng hóa đơn vẫn ở trạng thái thử nghiệm.
+App không lập tờ khai. Bạn lập và nộp tờ khai bằng HTKK, cổng thuế điện tử hoặc phần mềm khác, rồi kéo tệp XML đã nộp vào
+kho để lưu và đối chiếu.
 
 ## Yêu cầu
 
 - macOS 14 (Sonoma) trở lên.
-- Máy Mac chip Apple (M1 trở lên). Bản 1.0 chỉ build cho chip Apple, không chạy trên Mac chip Intel.
+- Máy Mac chip Apple (M1 trở lên). App hiện chỉ build cho chip Apple, không chạy trên Mac chip Intel.
 
 ## Tải và cài
 
@@ -93,7 +94,9 @@ Releases và kéo đè lên bản cũ.
 - Mọi dữ liệu nằm trên máy: `~/Library/Application Support/Monetax/Kho` (tờ khai, hóa đơn, sao kê, sổ kế toán).
 - App không gửi dữ liệu của bạn lên máy chủ nào. App chỉ kết nối mạng để: kiểm bản cập nhật trên GitHub (tải tệp
   `appcast.xml` của bản phát hành mới nhất, mỗi ngày một lần; tắt được ở **Monetax → Cài đặt… → Cập nhật**), kiểm
-  thu hồi chứng thư số khi xem chữ ký, và mở Cổng hóa đơn khi bạn tự đăng nhập.
+  thu hồi chứng thư số khi xem chữ ký, mở Cổng hóa đơn khi bạn tự đăng nhập, và mở trang Thuế điện tử hoặc Dịch vụ
+  công thuế khi bạn chọn **Kho hồ sơ → Mở cổng thuế điện tử** (bạn tự đăng nhập; tờ khai, thông báo, giấy nộp tiền bạn
+  tải ở đó được đưa vào kho, tệp khác lưu vào thư mục Tải về).
 - **Sao lưu.** App tự sao lưu kho mỗi ngày và trước các thao tác lớn (kết chuyển, khóa sổ, ghi sổ hàng loạt), giữ 10
   bản ở thư mục "Sao lưu tự động" cạnh thư mục kho. Các bản này nằm trên cùng máy: hãy định kỳ dùng **Tệp → Sao lưu
   kho…** để chép một bản ra ổ khác. Khôi phục bằng **Tệp → Khôi phục kho từ bản sao lưu…**; kho đang dùng được giữ
@@ -101,7 +104,7 @@ Releases và kéo đè lên bản cũ.
 
 ## Miễn trừ trách nhiệm
 
-Monetax là phần mềm miễn phí, không phải của Cục Thuế và không thay thế phần mềm HTKK, iTaxViewer hay cổng thuế
+Monetax không phải phần mềm của Cục Thuế và không thay thế phần mềm HTKK, iTaxViewer hay cổng thuế
 điện tử. Số liệu, bút toán và báo cáo do app đề xuất phải được bạn kiểm tra trước khi dùng để kê khai, nộp hoặc lưu
 trữ. Người làm app không chịu trách nhiệm về thiệt hại phát sinh từ việc dùng app.
 
@@ -111,7 +114,7 @@ thứ ba và giấy phép: trong app, **Trợ giúp → Giấy phép bên thứ 
 ## Báo lỗi
 
 - Dùng mục **Issues** của repo này (cần tài khoản GitHub). Trong app: **Trợ giúp → Báo lỗi…** có hướng dẫn và nút
-  sao chép thông tin phiên bản.
+  sao chép thông tin phiên bản, hoặc chép báo cáo lỗi rồi gửi qua Zalo.
 - Mô tả: bạn đang làm gì, ở trang nào, mong đợi gì, app đã làm gì, lỗi có lặp lại không.
 - **Trang Issues là công khai.** Trước khi đính kèm ảnh hay tệp, che mã số thuế, tên người nộp thuế, tên khách hàng
   và nhà cung cấp, số tiền, số hóa đơn, số tài khoản. Không gửi tệp kho, sổ (`.sqlite`), bản sao lưu hay tờ khai XML
@@ -123,7 +126,8 @@ thứ ba và giấy phép: trong app, **Trợ giúp → Giấy phép bên thứ 
 
 - App chưa công chứng: phải mở lần đầu theo hướng dẫn ở trên. Tự cập nhật đã thử trên máy phát triển; chưa thử trên
   máy khác (bản tự cập nhật có thể lại phải "Vẫn mở" lần nữa: nếu gặp, xin báo ở Issues).
-- Cổng hóa đơn là thử nghiệm, chưa xác minh với một lần đăng nhập thật.
+- Cổng hóa đơn và cổng thuế phụ thuộc trang của Cục Thuế và chưa được kiểm đủ trên trang thật. Nếu không tải được, hãy
+  tải tệp XML/ZIP bằng trình duyệt rồi kéo vào app.
 - Sao kê: chưa đọc tệp có mật khẩu, `.xls` đời cũ (BIFF5), PDF dạng ảnh quét (không có OCR) và PDF của ngân hàng
   chưa có mẫu. Nên dùng `.xlsx` hoặc CSV tải từ ngân hàng.
 - Hóa đơn điều chỉnh, thay thế: cách đọc số tiền và hạn thanh toán chưa được kiểm trên đủ mẫu thật.
@@ -136,5 +140,5 @@ thứ ba và giấy phép: trong app, **Trợ giúp → Giấy phép bên thứ 
 - Giao diện chỉ có tiếng Việt.
 - Sổ hộ kinh doanh chưa có S3a, chưa thể chuyển trường hợp B ↔ C khi sổ đã có số liệu; sổ trường hợp C chưa đề xuất
   nghiệp vụ từ hóa đơn mua vào hoặc sao kê và chưa nối với TSCĐ.
-- Chưa có cửa sổ eTax, cập nhật mẫu HTKK trong app, hay cảnh báo từng kho ở danh sách người nộp thuế. Cổng hóa đơn vẫn
-  mang nhãn thử nghiệm cho tới khi xác minh tải hóa đơn bằng một lần đăng nhập thật.
+- Chưa cập nhật được mẫu HTKK trong app.
+- Số dư đầu kỳ phải nhập tay; chưa nhập được từ tệp Excel của phần mềm kế toán khác.
