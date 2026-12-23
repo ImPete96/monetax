@@ -14,11 +14,12 @@ App macOS miễn phí để lưu, xem hồ sơ thuế và ghi sổ kế toán ch
 Monetax không phải phần mềm của Cục Thuế. App không thay thế HTKK, iTaxViewer hay cổng thuế điện tử, không lập và không nộp
 tờ khai thay bạn. Gói Miễn phí tạo được tối đa 3 kho, gói Pro tối đa 20 kho.
 
-## App làm gì (bản 1.2)
+## App làm gì (bản 2.0)
 
 - **Kho hồ sơ và trình xem tờ khai.** Kéo thả tờ khai XML đã nộp hoặc cả thư mục. App xếp theo loại tờ khai và kỳ,
-  kiểm số chuyển kỳ (01/GTGT), so chỉ tiêu giữa các lần khai. Xem tờ khai bằng biểu mẫu của Cục Thuế, kiểm chữ ký số,
-  in và xuất PDF.
+  kiểm số chuyển kỳ (01/GTGT), so chỉ tiêu giữa các lần khai. Kiểm chữ ký số, in và xuất PDF. Muốn xem tờ khai
+  theo đúng mẫu của Cục Thuế, bạn tải iTaxViewer từ trang của Cục Thuế rồi chọn tệp đó ở **Cài đặt → Mẫu tờ khai của
+  Cục Thuế**.
 - **Giấy nộp tiền.** Xếp theo sắc thuế, đối chiếu với giao dịch ngân hàng và sổ kế toán.
 - **Hóa đơn điện tử.** Nhập XML/ZIP, kiểm lỗi và chữ ký, tổng hợp theo tháng, đề xuất bút toán,
   xuất bảng kê ra Excel.
@@ -29,8 +30,8 @@ tờ khai thay bạn. Gói Miễn phí tạo được tối đa 3 kho, gói Pro 
   năm mới. In, xuất CSV và Excel.
 - **Hộ kinh doanh trường hợp B và C.** Có đề xuất ngành nghề, tỷ lệ thuế; GTGT và TNCN được tính theo ngưỡng doanh thu
   1 tỷ đồng/năm.
-- **Cài đặt dạng thẻ:** giao diện, cỡ chữ, người nộp thuế, sổ kế toán, giấy phép, sao lưu và hệ thống.
-- **Cảnh báo, Tổng quan, bảng lệnh ⌘K.** Danh sách người nộp thuế có số cảnh báo của từng kho.
+- **Cài đặt:** giao diện, cỡ chữ, sao lưu, giấy phép, mẫu tờ khai, cập nhật và báo lỗi.
+- **Cảnh báo, Tổng quan, bảng lệnh ⌘K.**
 - **Ô tiền.** Khi gõ số tiền, ô tự thêm dấu chấm phân nhóm.
 - **Cổng hóa đơn.** Mở trang hóa đơn điện tử của Cục Thuế trong app; bạn tự đăng nhập, app dùng phiên đó để tải hóa
   đơn theo từng tháng, dừng rồi tải tiếp được.
@@ -93,11 +94,11 @@ Releases và kéo đè lên bản cũ.
 
 - Mọi dữ liệu nằm trên máy: `~/Library/Application Support/Monetax/Kho` (tờ khai, hóa đơn, sao kê, sổ kế toán).
 - App không gửi dữ liệu của bạn lên máy chủ nào. App chỉ kết nối mạng để: kiểm bản cập nhật trên GitHub (tải tệp
-  `appcast.xml` của bản phát hành mới nhất, mỗi ngày một lần; tắt được ở **Monetax → Cài đặt… → Cập nhật**), kiểm
+  `appcast.xml` của bản phát hành mới nhất, mỗi ngày một lần; tắt được ở **Monetax → Cài đặt…**, ô **Tự kiểm bản cập nhật mỗi ngày**), kiểm
   thu hồi chứng thư số khi xem chữ ký, mở Cổng hóa đơn khi bạn tự đăng nhập, và mở trang Thuế điện tử hoặc Dịch vụ
-  công thuế khi bạn chọn **Kho hồ sơ → Mở cổng thuế điện tử** (bạn tự đăng nhập; tờ khai, thông báo, giấy nộp tiền bạn
+  công thuế khi bạn chọn ở trang **Cổng thuế** (bạn tự đăng nhập; tờ khai, thông báo, giấy nộp tiền bạn
   tải ở đó được đưa vào kho, tệp khác lưu vào thư mục Tải về).
-- **Sao lưu.** App tự sao lưu kho mỗi ngày và trước các thao tác lớn (kết chuyển, khóa sổ, ghi sổ hàng loạt), giữ 10
+- **Sao lưu.** App tự sao lưu kho mỗi ngày và trước các thao tác lớn (kết chuyển, khóa sổ, ghi sổ hàng loạt, lưu số dư đầu kỳ), giữ 10
   bản ở thư mục "Sao lưu tự động" cạnh thư mục kho. Các bản này nằm trên cùng máy: hãy định kỳ dùng **Tệp → Sao lưu
   kho…** để chép một bản ra ổ khác. Khôi phục bằng **Tệp → Khôi phục kho từ bản sao lưu…**; kho đang dùng được giữ
   lại, không bị xóa.
@@ -108,18 +109,19 @@ Monetax không phải phần mềm của Cục Thuế và không thay thế ph�
 điện tử. Số liệu, bút toán và báo cáo do app đề xuất phải được bạn kiểm tra trước khi dùng để kê khai, nộp hoặc lưu
 trữ. Người làm app không chịu trách nhiệm về thiệt hại phát sinh từ việc dùng app.
 
-App kèm biểu mẫu XSLT, danh mục và kho chứng thư lấy từ bộ cài iTaxViewer của Cục Thuế. Danh sách thành phần bên
+App không kèm tệp nào của HTKK hay iTaxViewer. Nội dung trong app tổng hợp từ nguồn công khai, không phải tư vấn pháp
+lý, tư vấn thuế. Danh sách thành phần bên
 thứ ba và giấy phép: trong app, **Trợ giúp → Giấy phép bên thứ ba…**.
 
 ## Báo lỗi
 
-- Dùng mục **Issues** của repo này (cần tài khoản GitHub). Trong app: **Trợ giúp → Báo lỗi…** có hướng dẫn và nút
-  sao chép thông tin phiên bản, hoặc chép báo cáo lỗi rồi gửi qua Zalo.
+- Dùng mục **Issues** của repo này (cần tài khoản GitHub). Trong app: **Trợ giúp → Báo lỗi…** soạn báo cáo đã che số để
+  bạn đọc lại, rồi chép hoặc gửi qua Zalo.
 - Mô tả: bạn đang làm gì, ở trang nào, mong đợi gì, app đã làm gì, lỗi có lặp lại không.
 - **Trang Issues là công khai.** Trước khi đính kèm ảnh hay tệp, che mã số thuế, tên người nộp thuế, tên khách hàng
   và nhà cung cấp, số tiền, số hóa đơn, số tài khoản. Không gửi tệp kho, sổ (`.sqlite`), bản sao lưu hay tờ khai XML
   thật.
-- Nhật ký lỗi ở `~/Library/Logs/Monetax/` (**Trợ giúp → Mở thư mục nhật ký**). Nhật ký chỉ ghi thời điểm, trang, loại
+- Nhật ký lỗi ở `~/Library/Logs/Monetax/` (đường dẫn ghi ở mục **Báo lỗi** trong Cài đặt). Nhật ký chỉ ghi thời điểm, trang, loại
   lỗi và thông điệp kỹ thuật đã che số và tên tệp; vẫn nên mở ra đọc trước khi đính kèm. App không tự gửi gì.
 
 ## Hạn chế đã biết
@@ -137,6 +139,7 @@ thứ ba và giấy phép: trong app, **Trợ giúp → Giấy phép bên thứ 
 - Báo cáo tài chính XML: chưa thử nhập vào HTKK hay eTax; thiếu mã cơ quan thuế, địa bàn, ngành nghề; chưa có báo cáo
   giữa niên độ.
 - Bản xuất Excel chưa được mở thử bằng Excel và Numbers.
+- Chưa kiểm với trình đọc màn hình VoiceOver.
 - Giao diện chỉ có tiếng Việt.
 - Sổ hộ kinh doanh chưa có S3a, chưa thể chuyển trường hợp B ↔ C khi sổ đã có số liệu; sổ trường hợp C chưa đề xuất
   nghiệp vụ từ hóa đơn mua vào hoặc sao kê và chưa nối với TSCĐ.
