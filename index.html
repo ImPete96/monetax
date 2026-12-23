@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monetax | Sổ mình. Mình cầm.</title>
-<meta name="description" content="App miễn phí cho macOS, bản Windows sắp có: hồ sơ thuế, hóa đơn điện tử, ngân hàng và sổ kế toán trong kho riêng trên máy của bạn.">
+<meta name="description" content="App miễn phí cho macOS và Windows (bản beta): hồ sơ thuế, hóa đơn điện tử, ngân hàng và sổ kế toán trong kho riêng trên máy của bạn.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Monetax">
@@ -115,7 +115,7 @@ h2{font-size:clamp(30px,3.6vw,42px);font-weight:500;line-height:1.15;letter-spac
 
 .cuoi{text-align:center;padding:96px 24px;border-top:1px solid var(--vien);margin-top:112px}
 .cuoi h2{margin:0 auto}
-.cuoi .dan{margin:14px auto 30px}
+.cuoi .dan{margin:14px auto 0}.cuoi .cta{margin-top:30px}
 footer{color:var(--mo);font-size:13px;padding:28px 0 48px;border-top:1px solid var(--vien);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media(max-width:860px){.menu{display:none}.canh,.nen,.gia{grid-template-columns:1fr}.canh{gap:24px}.canh:nth-child(even) .chu{order:0}}
@@ -291,16 +291,16 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
     <a class="btn" data-os="mac" href="https://github.com/ImPete96/monetax/releases/latest">
       <svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9s-2.1-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
       Tải cho macOS</a>
-    <span class="btn tat" data-os="win">
+    <a class="btn phu" data-os="win" href="https://github.com/ImPete96/monetax/releases/tag/v2.0.1-beta.1">
       <svg viewBox="0 0 24 24"><path d="M3 5.5 10.4 4.5v7H3zm0 13 7.4 1v-7H3zm8.3 1.1L21 21v-8.5h-9.7zm0-15.2v7.1H21V3z"/></svg>
-      Windows: sắp có</span>
+      Tải cho Windows (beta)</a>
   </div>
     <div class="cta-dt">
       <button class="btn" id="guiLink" type="button"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Gửi link về máy tính</button>
       <button class="btn phu" id="chepLink" type="button">Chép link</button>
     </div>
-    <p class="dt-ghi">Monetax chạy trên máy Mac, bản Windows sắp có. Gửi link sang máy tính để tải về.</p>
-    <p class="yeucau">Cần macOS 14 trở lên, máy Mac chip Apple.</p>
+    <p class="dt-ghi">Monetax chạy trên máy Mac và Windows (bản beta). Gửi link sang máy tính để tải về.</p>
+    <p class="yeucau">Cần macOS 14 trở lên, máy Mac chip Apple; hoặc Windows 11 64-bit.</p>
     <p class="ghi-dl">Xem <a href="chinh-sach-du-lieu.html">Chính sách dữ liệu</a> và <a href="dieu-khoan.html">Điều khoản sử dụng</a>.</p>
   </div>
   <div class="hero-hinh">
@@ -333,15 +333,15 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
 </div></section>
 
 <section id="nen-tang"><div class="wrap">
-  <h2>Có trên Mac, sắp có trên Windows</h2>
+  <h2>Có trên Mac và Windows</h2>
   <p class="dan">Hai bản dùng chung phần tính toán. Bản sao lưu tạo trên Mac sẽ khôi phục được trên Windows.</p>
   <div class="nen">
     <div class="the"><h3>macOS <small>bản 2.0.1</small></h3>
       <ul><li>Đủ tính năng: kho hồ sơ, hóa đơn, ngân hàng, sổ sách, báo cáo</li><li>macOS 14 trở lên, máy Mac chip Apple</li><li>Tự cập nhật trong app</li></ul>
       <a class="btn" href="https://github.com/ImPete96/monetax/releases/latest">Tải cho macOS</a></div>
-    <div class="the"><h3>Windows <small>sắp có</small></h3>
-      <ul><li>Kho hồ sơ, trình xem tờ khai, hóa đơn, ngân hàng, sao lưu</li><li>Windows 10 và 11, cài không cần quyền quản trị</li><li>Sổ sách đang hoàn thiện</li></ul>
-      <span class="btn tat">Sắp có</span></div>
+    <div class="the"><h3>Windows <small>2.0.1 beta 1</small></h3>
+      <ul><li>Cùng các phần như bản Mac: kho hồ sơ, hóa đơn, ngân hàng, sổ sách, báo cáo</li><li>Đã thử trên Windows 11 64-bit, chưa thử trên Windows 10; cài không cần quyền quản trị</li><li>Bản thử: bạn sao lưu kho thường xuyên và đối chiếu số liệu trước khi dùng</li></ul>
+      <a class="btn" href="https://github.com/ImPete96/monetax/releases/tag/v2.0.1-beta.1">Tải cho Windows (beta)</a></div>
   </div>
 </div></section>
 
@@ -380,11 +380,12 @@ body.dt .goi .btn[href]:not(#datTruoc){display:none}
 </div></section>
 
 <div class="wrap"><div class="cuoi">
-  <h2>Cài Monetax trên máy Mac</h2>
-  <p class="dan">Lần đầu mở, macOS sẽ chặn vì app chưa được Apple công chứng. Bấm Xong, vào Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật, kéo xuống phần Bảo mật rồi bấm Vẫn mở. <a href="https://github.com/ImPete96/monetax#readme" style="text-decoration:underline">Xem hướng dẫn đầy đủ</a></p>
+  <h2>Cài Monetax</h2>
+  <p class="dan"><b>Trên Mac:</b> lần đầu mở, macOS sẽ chặn vì app chưa được Apple công chứng. Bấm Xong, vào Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật, kéo xuống phần Bảo mật rồi bấm Vẫn mở. <a href="https://github.com/ImPete96/monetax#readme" style="text-decoration:underline">Xem hướng dẫn đầy đủ</a></p>
+  <p class="dan"><b>Trên Windows:</b> bộ cài chưa ký mã nên SmartScreen có thể cảnh báo. Nếu bạn tải tệp từ đúng trang GitHub của Monetax, bấm More info rồi Run anyway.</p>
   <div class="cta">
     <a class="btn" href="https://github.com/ImPete96/monetax/releases/latest">Tải cho macOS</a>
-    <span class="btn tat">Windows: sắp có</span>
+    <a class="btn phu" href="https://github.com/ImPete96/monetax/releases/tag/v2.0.1-beta.1">Tải cho Windows (beta)</a>
   </div>
 </div>
 <footer><span>© 2026 Monetax. Phần mềm độc lập.</span><a href="chinh-sach-du-lieu.html" style="text-decoration:underline">Chính sách dữ liệu</a><a href="dieu-khoan.html" style="text-decoration:underline">Điều khoản sử dụng</a><span>Nội dung tổng hợp từ nguồn công khai. Không phải tư vấn pháp lý, tư vấn thuế.</span></footer>
@@ -416,7 +417,7 @@ document.getElementById('chepLink').onclick=chep;
 document.getElementById('guiLink').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Monetax',text:'Mở trên máy tính để tải Monetax:',url:URL_TRANG});return}catch(e){if(e.name==='AbortError')return}}chep()};
 // Umami: đếm các nút chính
 const dem=(sel,ten)=>document.querySelectorAll(sel).forEach(e=>e.addEventListener('click',()=>window.umami&&umami.track(ten)));
-dem('a[href*="releases/latest"]','tai-macos');
+dem('a[href*="releases/latest"]','tai-macos');dem('a[href*="v2.0.1-beta"]','tai-windows');
 dem('#guiLink','gui-link');dem('#datTruoc','giu-suat-founder');dem('#chepLink','chep-link');
 // Màn đầu: mockup khớp ngân hàng tự chạy
 (async()=>{const H=document.querySelector('.hero-hinh');if(!H||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
