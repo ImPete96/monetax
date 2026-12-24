@@ -1,5 +1,5 @@
 // Khách mở bằng điện thoại: gửi link sang máy tính thay vì tải.
-if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&innerWidth<900))document.body.classList.add('dt');
+if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(matchMedia('(hover:none) and (pointer:coarse)').matches))document.body.classList.add('dt');
 const $=s=>document.querySelector(s),URL_TRANG=location.origin+location.pathname;
 const bao=t=>{const e=$('#toast');e.textContent=t;e.classList.add('hien');setTimeout(()=>e.classList.remove('hien'),3000)};
 const chep=async()=>{try{await navigator.clipboard.writeText(URL_TRANG);bao('Đã chép link. Dán vào Zalo hoặc email để mở trên máy tính.')}catch{prompt('Chép link này:',URL_TRANG)}};
@@ -20,6 +20,7 @@ if(X){
   const bam=i=>{clearTimeout(hen);hen=null;tuChay.disconnect();toi(i);window.umami?.track('di-xuyen-'+(i+1))};
   const chay=i=>{toi(i);if(i<lop.length-1)hen=setTimeout(()=>chay(i+1),2600)};
   const tuChay=new IntersectionObserver(es=>{if(es[0].isIntersecting){tuChay.disconnect();hen=setTimeout(()=>chay(1),2200)}},{threshold:.6});
+  X.addEventListener('pointerover',()=>{clearTimeout(hen);tuChay.disconnect()},{once:true});X.addEventListener('focusin',()=>{clearTimeout(hen);tuChay.disconnect()},{once:true});
   lop.forEach((f,i)=>f.querySelector('button')?.addEventListener('click',()=>{bam(i+1);lop[i+1].querySelector('button')?.focus({preventScroll:true})}));
   bac.forEach((b,i)=>b.firstElementChild.addEventListener('click',()=>bam(i)));
   toi(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tuChay.observe(X.querySelector('.lop'));
