@@ -130,6 +130,7 @@ details p{padding:0 0 22px;color:var(--mo);max-width:42em}
  .bac button b{font-size:19px}
  .cac-nut .nut{width:100%}
  .goi .nut{width:100%}
+ .dau .nut{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.lop figure,.lop figure.bat{transition:none!important}.lop figure.qua,.lop figure{transform:none}}
 h1.nhieu{font-size:clamp(42px,7.6vw,92px)}
